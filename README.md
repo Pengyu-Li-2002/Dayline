@@ -1,165 +1,125 @@
-# Dayline · 日程计划
+<div align="center">
 
-<p align="center">
-  <img src="docs/screenshot.png" alt="Dayline · 日视图" width="100%">
-</p>
+# 日程计划 · Planner
 
-<p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2563EB.svg" alt="License: MIT"/></a>
-  <img src="https://img.shields.io/badge/electron-45-47848F.svg" alt="Electron 45"/>
-  <img src="https://img.shields.io/badge/platform-Windows-0078D4.svg" alt="Platform: Windows"/>
-  <img src="https://img.shields.io/badge/dependencies-0%20runtime-10B981.svg" alt="Zero runtime dependencies"/>
-</p>
+**一款离线可用的时间轴计划表 —— 拖一拖，把一天安排明白。**
 
-> **Dayline**（day + timeline）是一个**本地优先**的桌面日程应用：按小时铺开的时间轴、日/周/统计三种视图、重复计划与子任务、到点系统提醒。数据只存在你自己的电脑里——不联网、不上传、不需要账号。
+![License](https://img.shields.io/badge/license-MIT-yellow.svg)
+![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-0078D6)
+![Electron](https://img.shields.io/badge/Electron-45-47848F)
+![Version](https://img.shields.io/badge/version-1.2.0-4f63f6)
 
-[English](#english) · [功能](#功能) · [快速开始](#快速开始) · [打包](#打包成-exe) · [数据在哪](#你的数据存在哪) · [参与贡献](#参与贡献)
+</div>
 
----
+## 这是什么
+
+日程计划是一个 Windows 桌面端的**时间轴式计划表**。它不追求"任务管理"的复杂度，只解决一件事：把一天 24 小时画成一条时间轴，你把事情摆上去，就知道今天到底排得下多少。
+
+- **纯本地**：所有数据存在本机 localStorage，不上传、不注册、不联网（详见[数据与隐私](#数据与隐私)）。
+- **零依赖**：解压即用，不需要安装 .NET、Node.js 或任何运行时。
+- **单文件界面**：整个 UI 就是一个 `app/index.html`，没有构建步骤，改完刷新即可看到效果。
 
 ## 功能
 
-**时间轴是核心**
+### 时间轴
 
-- 一天按小时铺开（06:00–24:00），计划就是一条可以拖动的色块
-- 点时间轴空白处直接新建；拖动色块改开始时间（15 分钟吸附）；拖色块底边改时长；点一下打开编辑
-- 已过时间但没完成的计划自动标为逾期，红色分隔线标出「现在」
-- 支持跨时间段并行显示（同一时段的计划并排，不互相遮挡）
+- 按小时刻度铺开一天，计划块按住即可上下拖动，拖底边改时长（15 分钟一档）
+- 空白处双击，直接在那一刻新建计划
+- `←` `→` 切换日期（周视图按周翻页），`N` 新建，`Esc` 关闭编辑弹窗
+- 删除后 7 秒内可撤销
 
-**计划本身**
+### 计划本身
 
-- 分类：工作 / 学习 / 生活 / 健康 / 其他，颜色一眼可辨
-- 优先级、备注、子任务（拆小一点更容易开始）
-- 重复规则：每天 / 每个工作日 / 每周同一天 / 每月同一号，保存时自动铺到未来 8 周
-- 全天计划（不占用时间轴的一段）
-
-**三种视图**
-
-| 视图 | 你能看到什么 |
+| 能力 | 说明 |
 | --- | --- |
-| 日 | 时间轴、逾期高亮、待办/已完成筛选、搜索 |
-| 周 | 一屏看七天，点列头进当天，点「＋」直接在那天新建，一键复制本周计划 |
-| 统计 | 近 7 天完成率、每日完成柱状图、各分类投入时长、连续打卡天数 |
+| 重复 | 每天 / 工作日 / 每周 / 每月，自动向后铺 8 周 |
+| 子任务 | 一条计划拆成若干步骤，勾选记录进度，计划块显示 `1/3` 角标 |
+| 优先级 | 高 / 中 / 低，配色区分 |
+| 分类 | 工作 / 学习 / 生活 / 健康 / 其他，侧栏可按分类筛选 |
+| 提醒 | 计划开始时弹 Windows 系统通知 |
+| 顺延 | 过期待办一键挪到今天，可撤销 |
+| 备份 | 导出 / 导入 JSON，换电脑时整体还原 |
 
-<p align="center">
-  <img src="docs/screenshot-week.png" alt="周视图" width="100%">
-</p>
+### 统计
 
-**桌面端该有的**
+切到「统计」看最近 7 天：完成率、完成数、未完成数、连续完成天数、每日柱状图、时间在不同分类上的分布，外加一句自动小结。
 
-- 到点系统通知（走 Windows 原生通知，`main.js` 里已设置 `AppUserModelID`）
-- 记住窗口位置和大小；单实例运行，重复打开会聚焦已有窗口
-- 导出 / 导入 JSON 备份，换设备前先导出
-- 快捷键：`N` 新建、`←` `→` 换日（周视图换周）、`Esc` 关闭弹窗
+### 窗口
 
-**重要日子**：侧栏常驻倒计时（跨年、春节），按天刷新。
+记住上次的大小与位置；越界时自动回落到默认尺寸；单实例运行，重复打开会激活已有窗口。
 
----
+## 下载与使用
 
-## 技术栈
+到 [Releases](../../releases) 下载 `日程计划-v1.2.0-win32-x64.zip`，解压后双击 `日程计划.exe` 即可。
 
-技术选型刻意保守，整个前端就是**一个 HTML 文件**：
+想放桌面的话：右键 `日程计划.exe` → 发送到 → 桌面快捷方式。
 
-- **Electron 45** 提供窗口与系统通知，`main.js` 约 100 行
-- **原生 HTML + CSS + JavaScript**，无框架、无打包器、无运行时依赖
-- 数据存 `localStorage`，没有数据库也没有后端
-- 开发依赖只有 `electron` 和 `@electron/packager` 两个
+> 首次启动会在 `%APPDATA%\日程计划\` 下创建数据目录。卸载直接把整个文件夹删掉，不留残留。
 
-好处是：`app/index.html` 可以直接用浏览器打开调试，改完刷新就能看效果，不用等编译。
+## 开发
 
-```text
-.
+需要 Node.js 18+。
+
+```bash
+npm install      # 安装 Electron 与打包工具
+npm start        # 以开发模式启动
+```
+
+界面代码在 `app/index.html`，直接改就行；`main.js` 只负责窗口、单实例、菜单和通知标识，业务逻辑全在页面里。
+
+### 打包
+
+```bash
+npm run pack     # 生成 dist/日程计划-win32-x64/
+npm run release  # 生成并压缩成可分发的 zip
+```
+
+打包用 [@electron/packager](https://github.com/electron/packager)，输出免安装的绿色目录版本；`build/icon.ico` 是应用图标，替换后重新打包即可生效。
+
+## 项目结构
+
+```
+planner-app/
+├── main.js                      # Electron 主进程：窗口、单实例、状态持久化
 ├── app/
-│   └── index.html        # 全部界面与逻辑（CSS + JS 内联，约 1600 行）
+│   └── index.html               # 全部界面与业务逻辑（HTML + CSS + JS 单文件）
 ├── build/
-│   └── icon.ico          # 应用与安装包图标
+│   └── icon.ico                 # 应用图标
+├── scripts/
+│   └── post-pack.js             # 打包收尾：把使用说明复制到 exe 旁边
 ├── docs/
-│   ├── screenshot.png    # README 配图：日视图
-│   └── screenshot-week.png
-├── .github/workflows/
-│   └── build.yml         # 打 tag 自动构建 Windows 产物
-├── main.js               # Electron 主进程：窗口、单实例、状态记忆
-├── package.json
-├── LICENSE
-└── CONTRIBUTING.md
+│   └── screenshots/             # README 用截图
+├── .github/workflows/build.yml  # 打 tag 自动构建并发布 Release
+├── 使用说明.txt                 # 面向普通用户的说明，随包分发
+├── README.md / CHANGELOG.md / CONTRIBUTING.md / LICENSE
+└── package.json
 ```
 
----
+## 数据与隐私
 
-## 快速开始
-
-需要 Node.js 18 及以上。
-
-```bash
-git clone https://github.com/<你的用户名>/dayline.git
-cd dayline
-npm install
-npm start
-```
-
-首次启动会写入一组示例计划（今天的几件事），可以直接删掉换成自己的。
-
-### 不打 Electron，只看界面
-
-`app/index.html` 是自包含的，双击用浏览器打开即可预览全部界面；只是没有系统通知（浏览器通知需要额外授权）。
-
----
-
-## 打包成 exe
-
-```bash
-npm run dist
-```
-
-产物在 `dist/日程计划-win32-x64/日程计划.exe`，是一个免安装的绿色目录，整个文件夹拷走就能用。
-
-打 tag 推送后，GitHub Actions 会在 `windows-latest` 上自动构建并上传产物到 Release，见 `.github/workflows/build.yml`。
-
----
-
-## 你的数据存在哪
-
-| 内容 | 位置 |
-| --- | --- |
-| 计划数据 | `%APPDATA%\日程计划\Local Storage\` |
-| 窗口位置 / 大小 | `%APPDATA%\日程计划\window-state.json` |
-
-**这是纯本地存储**：没有账号、没有同步、没有任何网络请求。想换设备或备份，用侧栏的「导出备份」存一个 JSON 文件，到新机器上「导入」恢复。
-
----
+- 计划数据存放在 Electron 的 localStorage，即 `%APPDATA%\日程计划\Local Storage`。
+- 应用**不上传、不统计、不采集**任何数据，没有账号体系，没有服务端。
+- 页面已通过 CSP 关闭 `connect-src`，即使代码里被人塞了 `fetch` 也发不出去；主进程同时拦截站外跳转。
+- 界面字体优先尝试从 CDN 加载 Noto Sans SC，加载失败会自动回退到系统的微软雅黑，不影响使用；如果你需要完全零网络请求，删掉 `app/index.html` 里那一行 `<link rel="stylesheet" href="https://miaoda.feishu.cn/...">` 即可。
+- 唯一的对外能力是 Windows 系统通知（提醒），走的是本机 API。
 
 ## 已知限制
 
-- **只在 Windows 上验证过**。`npm run dist` 的打包脚本是 Windows 专用参数；macOS / Linux 需要自己改 `--platform`，通知和图标也要换
-- **「重要日子」的日期是硬编码的**（`app/index.html` 里 `IMPORTANT_DAYS` 附近），跨年后需要手动改；欢迎 PR 做成可配置
-- 重复计划保存时会一次性铺开未来 8 周，之后修改单条不会回溯影响其他实例
-- 没有云同步，也不打算加——本地优先是这个项目的取舍
+- 只提供 Windows x64 构建，Linux / macOS 需自行 `npx electron-packager` 打包。
+- 数据存在 localStorage，未做加密；导出 JSON 时请自行保管文件。
+- 未签名，首次运行 Windows SmartScreen 可能提示"未知发布者"，选择"仍要运行"即可。
 
----
+## 路线图
 
-## 参与贡献
+- [ ] 内置字体，彻底去掉外部请求
+- [ ] 日 / 周视图的打印与图片导出
+- [ ] 数据改存 JSON 文件，便于版本管理与同步
+- [ ] 深色模式
 
-Issue 和 PR 都欢迎。改动前请先看一眼 [CONTRIBUTING.md](CONTRIBUTING.md)，那里写了目录约定和提交规范。
+## 贡献
 
-如果这个工具帮你把一天安排明白了，点个 ⭐ 就够了。
+欢迎 Issue 和 PR，提交前请看一眼 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
----
-
-## License
+## 许可证
 
 [MIT](LICENSE) © 2026 李青山
-
-<a id="english"></a>
-
-## English
-
-**Dayline** is a local-first daily planner for the desktop, built with Electron and a single self-contained HTML file.
-
-It gives you an hour-by-hour timeline you can drag plans around on, day/week/statistics views, repeating plans with subtasks, native reminders when something is due, and JSON export/import for backup. Plans live in `localStorage` on your own machine — no account, no sync, no network calls, no telemetry.
-
-```bash
-npm install && npm start        # run from source
-npm run dist                    # build a portable Windows app
-```
-
-MIT licensed. Contributions welcome.
