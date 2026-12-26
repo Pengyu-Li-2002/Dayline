@@ -1,0 +1,36 @@
+{
+  "name": "dayline",
+  "productName": "日程计划",
+  "version": "1.2.0",
+  "description": "本地离线的 Windows 时间轴日程表",
+  "main": "main.js",
+  "author": "Pengyu Li",
+  "license": "MIT",
+  "private": true,
+  "keywords": [
+    "electron",
+    "planner",
+    "schedule",
+    "timeline",
+    "desktop"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Pengyu-Li-2002/Dayline.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Pengyu-Li-2002/Dayline/issues"
+  },
+  "homepage": "https://github.com/Pengyu-Li-2002/Dayline#readme",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-packager . --platform=win32 --arch=x64 --out=dist --icon=build/icon.ico --overwrite && node scripts/post-pack.js"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "electron": "^45.5.0"
+  }
+}
